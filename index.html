@@ -3231,19 +3231,17 @@ const LS_VENDORS = 'maintenance_dashboard_vendors_v1';
 // ═══════════════════════════════════════════
 function exportFullBackup() {
   try {
-    // Gather all non-builtin months
+    // Gather ALL months (intégrés inclus) pour un data.json auto-suffisant
     const months = {};
     Object.entries(MONTH_REGISTRY).forEach(([key, entry]) => {
-      if (entry.isBuiltIn) return;
       months[key] = {
         label: entry.label, sortKey: entry.sortKey,
         month: entry.month, year: entry.year, stores: entry.stores
       };
     });
-    // Gather vendor data (excluding builtin March)
+    // Gather ALL vendor data (Mars inclus)
     const vendors = {};
     Object.entries(VENDOR_REGISTRY).forEach(([key, data]) => {
-      if (key === '__march2026__') return;
       vendors[key] = data;
     });
     // Gather identity overrides (differences from source)
