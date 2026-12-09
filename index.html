@@ -2601,15 +2601,16 @@ function parseVendors(wb) {
     if (postingDate === null || postingDate === undefined || postingDate === '') continue;
     // Magasin : code FR
     if (typeof store !== 'string' || !store.startsWith('FR')) continue;
-    // Code vendeur : Vxxxxxx
-    if (typeof vendorCode !== 'string' || !vendorCode.startsWith('V')) continue;
+    // Code vendeur : présent, quel que soit le préfixe (Vxxxx, FAxxxx, …) — ne plus exiger "V".
+    // Les lignes de sous-total/entête sont déjà écartées par les filtres montant + date ci-dessus.
+    const vendorCodeStr = (vendorCode === null || vendorCode === undefined) ? '' : String(vendorCode).trim();
 
     const glStr = String(gl||'').replace('.0','');
     const category = GL_NAMES[glStr] || glStr;
     const description = desc ? String(desc) : '';
-    const company = extractCompany(description, vendorCode);
+    const company = extractCompany(description, vendorCodeStr);
 
-    transactions.push({ store, vendor_code: vendorCode, company, category, description, amount });
+    transactions.push({ store, vendor_code: vendorCodeStr, company, category, description, amount });
   }
 
   // Aggregate by company
